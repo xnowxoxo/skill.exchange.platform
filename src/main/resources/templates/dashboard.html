@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head><meta charset="UTF-8"><title>Dashboard</title><link rel="stylesheet" th:href="@{/css/main.css}"></head>
+<body>
+<div th:replace="fragments :: topbar"></div>
+<main class="container page">
+  <div class="grid grid--2">
+    <div class="card">
+      <div class="kicker">Welcome</div>
+      <h2 th:text="'Hi, ' + ${me.fullName} + '!'">Hi</h2>
+      <p class="muted" th:text="${me.bio} ?: 'Заполните био в профиле, чтобы повысить шансы на мэтчи.'"></p>
+      <div class="section">
+        <a class="btn" th:href="@{/offers/new}">Create Offer</a>
+        <a class="btn btn--light" th:href="@{/offers}">Browse</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="kicker">Your rating</div>
+      <h3 style="margin:0 0 6px">Reviews</h3>
+      <ul class="list">
+        <li th:if="${#lists.isEmpty(myReviews)}" class="muted">Пока нет отзывов</li>
+        <li th:each="r : ${myReviews}">
+          <b th:text="${r.rating} + '/5'">5/5</b> — <span th:text="${r.comment}"></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="kicker">Manage</div>
+    <h3 style="margin:0 0 6px">Your offers</h3>
+    <div class="grid grid--2">
+      <div class="card" th:each="o : ${myOffers}">
+        <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+          <div>
+            <span class="badge badge--type" th:text="${o.type}">TEACH</span>
+            <span class="badge badge--skill" th:text="${o.skill.name}">Skill</span>
+          </div>
+          <span th:classappend="${o.active} ? 'badge badge--ok' : 'badge badge--warn'"
+                th:text="${o.active} ? 'Active' : 'Inactive'">Active</span>
+        </div>
+        <h4 style="margin:10px 0 6px" th:text="${o.title}">Title</h4>
+        <p class="muted" th:text="${o.description}"></p>
+        <div class="section" style="display:flex;gap:8px;flex-wrap:wrap">
+          <form th:action="@{'/offers/' + ${o.id} + '/toggle'}" method="post" class="inline">
+            <button class="btn btn--light" th:text="${o.active} ? 'Deactivate' : 'Activate'">Toggle</button>
+          </form>
+          <a class="btn" th:href="@{'/offers/' + ${o.id} + '/bookings'}">Bookings</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<div th:replace="fragments :: footer"></div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head><meta charset="UTF-8"><title>Bookings</title><link rel="stylesheet" th:href="@{/css/main.css}"></head>
+<body>
+<div th:replace="fragments :: topbar"></div>
+<main class="container page">
+  <div class="card">
+    <div class="kicker">Requests</div>
+    <h2 th:text="'Bookings for: ' + ${offer.title}"></h2>
+    <ul class="list">
+      <li th:if="${#lists.isEmpty(bookings)}" class="muted">Пока нет заявок</li>
+      <li th:each="b : ${bookings}" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <div style="min-width:180px">
+          <b th:text="${b.requester.fullName}"></b>
+          <div class="muted" th:text="${b.message} ?: '—'"></div>
+        </div>
+        <span class="badge" th:classappend="${b.status.name()=='PENDING'} ? ' badge--warn' :
+                                           (${b.status.name()=='ACCEPTED'} ? ' badge--ok' :
+                                           (${b.status.name()=='DONE'} ? ' badge--type' : ''))"
+              th:text="${b.status}">PENDING</span>
+        <form th:action="@{'/offers/booking/' + ${b.id} + '/status'}" method="post" class="inline" style="display:flex;gap:8px">
+          <select class="input" name="status" style="max-width:180px">
+            <option>PENDING</option><option>ACCEPTED</option><option>REJECTED</option><option>DONE</option>
+          </select>
+          <button class="btn btn--light">Update</button>
+        </form>
+      </li>
+    </ul>
+  </div>
+</main>
+<div th:replace="fragments :: footer"></div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head><meta charset="UTF-8"><title>New Offer</title><link rel="stylesheet" th:href="@{/css/main.css}"></head>
+<body>
+<div th:replace="fragments :: topbar"></div>
+<main class="container page">
+  <div class="card">
+    <div class="kicker">Create</div>
+    <h2 style="margin:0 0 14px">New Offer</h2>
+    <form th:action="@{/offers}" th:object="${offer}" method="post" class="form">
+      <div class="row">
+        <div>
+          <label>Type</label>
+          <select class="input" th:field="*{type}">
+            <option th:value="TEACH">I can teach</option>
+            <option th:value="LEARN">I want to learn</option>
+          </select>
+        </div>
+        <div>
+          <label>Skill</label>
+          <select class="input" name="skillId" required>
+            <option th:each="s : ${skills}" th:value="${s.id}" th:text="${s.name}"></option>
+          </select>
+        </div>
+      </div>
+      <label>Title</label>
+      <input class="input" th:field="*{title}" required placeholder="e.g., Java for beginners"/>
+      <label>Description</label>
+      <textarea class="input" th:field="*{description}" placeholder="What will you cover? tools, schedule, format"></textarea>
+      <div class="section">
+        <button class="btn">Create</button>
+        <a class="btn btn--light" th:href="@{/offers}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</main>
+<div th:replace="fragments :: footer"></div>
+</body>
+</html>

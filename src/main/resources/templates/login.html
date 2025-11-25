@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head><meta charset="UTF-8"><title>Login</title><link rel="stylesheet" th:href="@{/css/main.css}"></head>
+<body>
+<div th:replace="fragments :: topbar"></div>
+<main class="container page">
+  <div class="grid grid--2">
+    <div class="card">
+      <div class="kicker">Welcome back</div>
+      <h2 style="margin:0 0 14px">Sign in</h2>
+      <form method="post" th:action="@{/login}" class="form">
+        <label>Username</label>
+        <input class="input" name="username" placeholder="alice" />
+        <label>Password</label>
+        <input class="input" type="password" name="password" placeholder="••••••••" />
+        <div class="section">
+          <button class="btn" type="submit">Login</button>
+          <a class="btn btn--light" th:href="@{/register}">Create account</a>
+        </div>
+      </form>
+      <div class="alert alert--ok"><span>Demo:</span>&nbsp;alice/pass или bob/pass<button class="close" data-close>&times;</button></div>
+    </div>
+    <div class="card" style="display:flex;align-items:center;justify-content:center;min-height:260px;">
+      <div class="muted">Совет: после входа откройте <b>Offers</b> и откликнитесь на заявку.</div>
+    </div>
+  </div>
+</main>
+<div th:replace="fragments :: footer"></div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head><meta charset="UTF-8"><title>Register</title><link rel="stylesheet" th:href="@{/css/main.css}"></head>
+<body>
+<div th:replace="fragments :: topbar"></div>
+<main class="container page">
+  <div class="card">
+    <div class="kicker">Create account</div>
+    <h2 style="margin:0 0 14px">Join SkillExchange</h2>
+    <form th:action="@{/register}" th:object="${user}" method="post" class="form">
+      <div class="row">
+        <div><label>Username</label><input class="input" th:field="*{username}" placeholder="yourname"/></div>
+        <div><label>Password</label><input class="input" type="password" th:field="*{password}" placeholder="••••••••"/></div>
+      </div>
+      <div class="row">
+        <div><label>Full name</label><input class="input" th:field="*{fullName}" placeholder="John Doe"/></div>
+        <div><label>Email</label><input class="input" th:field="*{email}" placeholder="you@example.com"/></div>
+      </div>
+      <label>Bio</label><textarea class="input" th:field="*{bio}" placeholder="Short about you"></textarea>
+      <div class="section"><button class="btn">Create account</button></div>
+    </form>
+  </div>
+</main>
+<div th:replace="fragments :: footer"></div>
+</body>
+</html>

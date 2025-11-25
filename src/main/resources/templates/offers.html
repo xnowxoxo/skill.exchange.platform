@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head><meta charset="UTF-8"><title>Offers</title><link rel="stylesheet" th:href="@{/css/main.css}"></head>
+<body>
+<div th:replace="fragments :: topbar"></div>
+<main class="container page">
+  <div class="section">
+    <div class="kicker">Discover</div>
+    <h2 style="margin:0 0 12px">Offers</h2>
+    <form method="get" class="form card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <input class="input" name="q" th:value="${q}" style="max-width:300px" placeholder="Search by skill (e.g., Java)"/>
+      <button class="btn">Search</button>
+      <a class="btn btn--light" th:href="@{/offers}">Reset</a>
+    </form>
+  </div>
+  <div class="grid grid--3">
+    <div class="card" th:each="o : ${offers}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="badge badge--type" th:text="${o.type}">TEACH</span>
+        <span class="badge badge--skill" th:text="${o.skill.name}">Skill</span>
+      </div>
+      <h3 style="margin:10px 0 6px" th:text="${o.title}">Title</h3>
+      <p class="muted" th:text="${o.description}" style="min-height:42px"></p>
+      <div class="section" style="display:flex;justify-content:space-between;align-items:center">
+        <div class="muted" style="font-size:.9rem" th:text="${o.author.fullName}">Author</div>
+        <form th:action="@{'/offers/' + ${o.id} + '/book'}" method="post" style="display:flex;gap:8px;align-items:center">
+          <input class="input" name="message" placeholder="Message (optional)" style="max-width:220px"/>
+          <button class="btn" type="submit">Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+<div th:replace="fragments :: footer"></div>
+</body>
+</html>

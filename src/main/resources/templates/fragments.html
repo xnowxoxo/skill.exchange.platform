@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title th:text="${title} ?: 'Skill Exchange'">Skill Exchange</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+
+<!-- Хедер -->
+<div th:fragment="topbar">
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="brand" th:href="@{/}">SkillExchange</a>
+      <nav class="nav__links">
+        <a th:href="@{/offers}">Offers</a>
+        <a th:href="@{/offers/new}">Create</a>
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <span th:if="${#authentication == null}">
+          <a class="btn btn--ghost" th:href="@{/login}">Login</a>
+          <a class="btn" th:href="@{/register}">Sign Up</a>
+        </span>
+        <span th:if="${#authentication != null}">
+          <form th:action="@{/logout}" method="post" class="inline">
+            <button class="btn btn--ghost" type="submit">Logout</button>
+          </form>
+        </span>
+      </nav>
+      <button class="nav__burger" onclick="document.body.classList.toggle('nav-open')" aria-label="Menu">☰</button>
+    </div>
+  </header>
+</div>
+
+<!-- Футер -->
+<div th:fragment="footer">
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>© <span th:text="${#dates.format(#dates.createNow(),'yyyy')}"></span> SkillExchange</div>
+      <div class="muted">Peer-to-peer платформа обмена навыками</div>
+    </div>
+  </footer>
+  <script>
+    document.addEventListener('click', (e) => {
+      if(e.target.matches('[data-close]')) e.target.closest('.alert')?.remove();
+    });
+  </script>
+</div>
+
+</body>
+</html>
